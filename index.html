@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دفتر الأكواد — تعلم البرمجة بالعربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0b10;
+    --surface: #12141c;
+    --surface-2: #181b25;
+    --surface-alt: #0e1017;
+    --line: #232733;
+    --line-soft: #1a1d27;
+    --text: #ebe9e4;
+    --muted: #90939f;
+    --muted-2: #5c5f6d;
+    --amber: #dd9f42;
+    --amber-dim: #a3793a;
+    --teal: #5cb495;
+    --blue: #6b91c1;
+    --rose: #c67b8d;
+    --font-display: 'Tajawal', sans-serif;
+    --font-body: 'IBM Plex Sans Arabic', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background: var(--amber); color:#171200; }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img,svg{display:block;}
+  button{font:inherit; color:inherit;}
+
+  .wrap{ max-width:1160px; margin:0 auto; padding:0 24px; }
+  section{ padding:104px 0; }
+  @media (max-width:720px){ section{ padding:64px 0; } }
+
+  .divider{ border-top:1px solid var(--line); }
+  .alt{ background:var(--surface-alt); }
+
+  /* ---------- nav ---------- */
+  .navbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,11,16,.85);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid var(--line-soft);
+    transition:border-color .2s ease, background .2s ease;
+  }
+  .navbar.scrolled{ background:rgba(10,11,16,.97); border-color:var(--line); }
+  .nav-inner{
+    max-width:1160px; margin:0 auto; padding:0 24px;
+    display:flex; align-items:center; gap:8px;
+    height:68px;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; margin-left:36px; }
+  .brand-mark{
+    width:30px; height:30px; border-radius:8px;
+    background:var(--amber); color:#171200;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-weight:700; font-size:14px;
+    flex:none;
+  }
+  .brand-name{ font-family:var(--font-display); font-weight:900; font-size:16px; }
+
+  .nav-links{ display:flex; gap:2px; flex:1; }
+  .nav-links a{
+    font-size:13.5px; color:var(--muted);
+    padding:9px 15px; border-radius:7px;
+    position:relative;
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{ color:var(--text); }
+  .nav-links a.active{ color:var(--text); }
+  .nav-links a.active::after{
+    content:''; position:absolute; right:15px; left:15px; bottom:0px;
+    height:2px; background:var(--amber); border-radius:2px;
+  }
+  .nav-actions{ display:flex; align-items:center; gap:18px; }
+  .nav-login{ font-size:13.5px; color:var(--muted); transition:color .15s ease; }
+  .nav-login:hover{ color:var(--text); }
+  .nav-cta{
+    font-family:var(--font-mono); font-size:12.5px; font-weight:600;
+    background:var(--amber); color:#171200;
+    padding:9px 17px; border-radius:7px;
+    white-space:nowrap;
+    transition:filter .15s ease, transform .15s ease;
+  }
+  .nav-cta:hover{ filter:brightness(1.08); transform:translateY(-1px); }
+  @media (max-width:860px){ .nav-links{ display:none; } .nav-login{ display:none; } }
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:11.5px; color:var(--teal);
+    display:flex; align-items:center; gap:8px; margin-bottom:16px;
+    letter-spacing:.03em; text-transform:uppercase;
+  }
+  .eyebrow::before{ content:''; width:14px; height:1px; background:var(--teal); }
+  h1,h2,h3{ font-family:var(--font-display); font-weight:900; line-height:1.22; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:88px; padding-bottom:60px;
+    position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute; inset:-20% -10% auto -10%; height:600px;
+    background:radial-gradient(60% 60% at 70% 20%, rgba(221,159,66,.10), transparent 70%),
+               radial-gradient(50% 50% at 15% 10%, rgba(92,180,149,.08), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{ display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center; position:relative; }
+  @media (max-width:920px){ .hero-grid{ grid-template-columns:1fr; } }
+  .hero h1{ font-size:clamp(32px,4.2vw,50px); margin-bottom:20px; letter-spacing:-.01em; }
+  .hero h1 .hl{ color:var(--amber); }
+  .hero p.lead{ color:var(--muted); font-size:16.5px; max-width:44ch; margin-bottom:34px; }
+
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:48px; }
+  .btn{
+    font-family:var(--font-mono); font-size:13px; font-weight:600;
+    padding:14px 24px; border-radius:8px;
+    display:inline-flex; align-items:center; gap:9px;
+    border:1px solid transparent; cursor:pointer;
+    transition:transform .12s ease, filter .12s ease, border-color .12s ease, background .12s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--amber); color:#171200; }
+  .btn-primary:hover{ filter:brightness(1.07); }
+  .btn-ghost{ background:transparent; border-color:var(--line); color:var(--text); }
+  .btn-ghost:hover{ border-color:var(--muted-2); }
+
+  .trust-strip{ display:flex; gap:0; border-top:1px solid var(--line); padding-top:24px; }
+  .trust-strip div{ flex:1; padding-left:24px; font-family:var(--font-mono); }
+  .trust-strip b{ display:block; font-size:22px; color:var(--text); font-family:var(--font-display); margin-bottom:3px; }
+  .trust-strip span{ font-size:11px; color:var(--muted); }
+  @media (max-width:520px){ .trust-strip{ flex-wrap:wrap; gap:18px; } .trust-strip div{ flex:1 1 40%; } }
+
+  .code-window{
+    background:var(--surface); border:1px solid var(--line); border-radius:12px;
+    overflow:hidden; box-shadow:0 50px 100px -40px rgba(0,0,0,.8);
+    position:relative;
+  }
+  .code-window .cw-head{
+    display:flex; align-items:center; gap:8px;
+    padding:13px 16px; border-bottom:1px solid var(--line);
+    font-family:var(--font-mono); font-size:11.5px; color:var(--muted);
+  }
+  .cw-head .dots{ display:flex; gap:6px; }
+  .cw-head .dots span{ width:9px; height:9px; border-radius:50%; background:var(--line); }
+  .cw-head .fname{ margin-right:auto; margin-left:auto; }
+  .code-window pre{
+    font-family:var(--font-mono); font-size:12.5px; padding:24px;
+    direction:ltr; text-align:left; overflow-x:auto; color:#c7cbe0; line-height:1.9;
+  }
+  .tok-kw{ color:var(--rose); } .tok-str{ color:var(--teal); }
+  .tok-fn{ color:var(--blue); } .tok-com{ color:#454a5c; } .tok-num{ color:var(--amber); }
+  .cw-out{
+    border-top:1px dashed var(--line); padding:15px 24px;
+    font-family:var(--font-mono); font-size:11.5px; color:var(--teal);
+    direction:ltr; text-align:left; background:var(--surface-alt);
+  }
+  .cw-out .caret{ display:inline-block; width:6px; height:12px; background:var(--teal); animation:blink 1.1s step-end infinite; vertical-align:-1px; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* ---------- section headers ---------- */
+  .sec-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:20px; margin-bottom:44px; flex-wrap:wrap;
+  }
+  .sec-head h2{ font-size:clamp(24px,2.6vw,30px); margin-bottom:10px; }
+  .sec-head p{ color:var(--muted); font-size:14.5px; max-width:52ch; }
+
+  .filters{ display:flex; gap:8px; flex-wrap:wrap; }
+  .chip{
+    font-family:var(--font-mono); font-size:11.5px; padding:8px 15px;
+    border:1px solid var(--line); border-radius:999px; color:var(--muted);
+    cursor:pointer; background:var(--surface); transition:all .15s ease;
+  }
+  .chip:hover{ color:var(--text); border-color:var(--muted-2); }
+  .chip.active{ color:#171200; background:var(--amber); border-color:var(--amber); font-weight:600; }
+
+  /* ---------- learning paths ---------- */
+  .paths{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  @media (max-width:900px){ .paths{ grid-template-columns:1fr; } }
+  .path-card{ background:var(--surface); padding:32px; display:flex; flex-direction:column; gap:16px; }
+  .path-icon{ width:40px; height:40px; border-radius:10px; background:var(--surface-2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; }
+  .path-card h3{ font-size:19px; }
+  .path-card p{ color:var(--muted); font-size:13.5px; }
+  .path-steps{ display:flex; flex-direction:column; gap:9px; margin-top:2px; }
+  .path-step{ display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--muted); font-family:var(--font-mono); }
+  .path-step .n{ width:19px; height:19px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:10px; flex:none; color:var(--muted-2); }
+  .path-meta{ display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--muted-2); padding-top:16px; margin-top:auto; border-top:1px solid var(--line); }
+
+  /* ---------- tutorial cards ---------- */
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  @media (max-width:920px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:640px){ .grid{ grid-template-columns:1fr; } }
+
+  .card{ background:var(--surface); padding:26px; display:flex; flex-direction:column; gap:14px; transition:background .15s ease; }
+  .card:hover{ background:var(--surface-2); }
+  .card-top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .card-icon{ width:36px; height:36px; border-radius:8px; background:var(--surface-2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; }
+  .lvl{ font-family:var(--font-mono); font-size:10px; padding:4px 10px; border-radius:5px; height:fit-content; }
+  .lvl-beginner{ background:rgba(92,180,149,.13); color:var(--teal); }
+  .lvl-inter{ background:rgba(221,159,66,.13); color:var(--amber); }
+  .lvl-adv{ background:rgba(198,123,141,.13); color:var(--rose); }
+  .card h3{ font-size:17.5px; font-weight:700; }
+  .card p{ color:var(--muted); font-size:13.5px; }
+  .card .meta{ display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:11px; color:var(--muted-2); padding-top:14px; margin-top:auto; border-top:1px solid var(--line); }
+
+  /* ---------- blog: featured + list ---------- */
+  .cover{
+    aspect-ratio:16/8; border-radius:10px; position:relative; overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .cover svg{ width:100%; height:100%; }
+
+  .featured-post{
+    display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center;
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px;
+    margin-bottom:20px;
+  }
+  @media (max-width:820px){ .featured-post{ grid-template-columns:1fr; } }
+  .featured-post .cover{ aspect-ratio:16/10; margin:0; }
+  .featured-body{ padding:18px 26px 18px 8px; }
+  @media (max-width:820px){ .featured-body{ padding:6px 18px 20px; } }
+  .featured-tag{ font-family:var(--font-mono); font-size:11px; color:var(--amber); margin-bottom:12px; display:block; }
+  .featured-post h3{ font-size:23px; margin-bottom:12px; }
+  .featured-post p{ color:var(--muted); font-size:14px; margin-bottom:20px; }
+  .post-info{ display:flex; align-items:center; gap:10px; font-family:var(--font-mono); font-size:11.5px; color:var(--muted-2); }
+  .avatar{ width:32px; height:32px; border-radius:50%; background:var(--surface-2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:11px; color:var(--amber); flex:none; }
+  .post-info .sep{ opacity:.5; }
+
+  .log{ border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface); }
+  .log-item{ display:grid; grid-template-columns:auto 1fr auto; gap:18px; align-items:center; padding:20px 22px; border-bottom:1px solid var(--line); transition:background .15s ease; }
+  .log-item:last-child{ border-bottom:none; }
+  .log-item:hover{ background:var(--surface-2); }
+  .log-body h3{ font-size:15.5px; margin-bottom:6px; font-weight:700; }
+  .log-body p{ color:var(--muted); font-size:13px; margin-bottom:10px; }
+  .log-arrow{ font-family:var(--font-mono); color:var(--muted-2); font-size:17px; }
+  @media (max-width:640px){ .log-item{ grid-template-columns:auto 1fr; } .log-arrow{ display:none; } }
+
+  /* ---------- team ---------- */
+  .team{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  @media (max-width:920px){ .team{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .team{ grid-template-columns:1fr; } }
+  .team-card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:24px; text-align:center; }
+  .team-avatar{
+    width:56px; height:56px; border-radius:50%; margin:0 auto 16px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-weight:600; font-size:16px;
+    background:var(--surface-2); border:1.5px solid var(--line);
+  }
+  .team-card h4{ font-family:var(--font-display); font-size:15.5px; font-weight:700; margin-bottom:4px; }
+  .team-card span{ display:block; font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-bottom:12px; }
+  .team-card p{ font-size:12.5px; color:var(--muted); line-height:1.6; }
+
+  /* ---------- testimonials ---------- */
+  .testimonials{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  @media (max-width:900px){ .testimonials{ grid-template-columns:1fr; } }
+  .t-card{ background:var(--surface); padding:28px; display:flex; flex-direction:column; gap:20px; }
+  .t-quote{ font-size:14px; color:var(--text); line-height:1.85; }
+  .t-person{ display:flex; align-items:center; gap:12px; padding-top:18px; border-top:1px solid var(--line); margin-top:auto; }
+  .t-person b{ display:block; font-size:13px; font-weight:700; }
+  .t-person span{ display:block; font-size:11px; color:var(--muted); font-family:var(--font-mono); margin-top:2px; }
+
+  /* ---------- subscribe ---------- */
+  .commit-box{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:40px;
+    display:grid; grid-template-columns:1fr auto; gap:26px; align-items:center;
+  }
+  @media (max-width:700px){ .commit-box{ grid-template-columns:1fr; } }
+  .commit-box h3{ font-size:21px; margin-bottom:10px; }
+  .commit-box p{ color:var(--muted); font-size:14px; max-width:50ch; }
+  .commit-form{ display:flex; gap:10px; flex-wrap:wrap; }
+  .commit-form input{
+    font-family:var(--font-mono); background:var(--surface-alt); border:1px solid var(--line); color:var(--text);
+    padding:13px 16px; border-radius:8px; min-width:230px; font-size:12.5px; direction:ltr; text-align:left;
+  }
+  .commit-form input:focus{ outline:none; border-color:var(--amber); }
+  .commit-note{ font-family:var(--font-mono); font-size:10.5px; color:var(--muted-2); margin-top:12px; }
+
+  /* ---------- footer ---------- */
+  footer{ border-top:1px solid var(--line); padding:60px 0 30px; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:36px; padding-bottom:40px; }
+  @media (max-width:780px){ .foot-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px){ .foot-grid{ grid-template-columns:1fr; } }
+  .foot-brand{ max-width:290px; }
+  .foot-brand .brand{ margin-bottom:14px; margin-left:0; }
+  .foot-brand p{ color:var(--muted); font-size:12.5px; margin-bottom:20px; }
+  .soc{ display:flex; gap:8px; }
+  .soc a{ width:33px; height:33px; border:1px solid var(--line); border-radius:8px; display:flex; align-items:center; justify-content:center; transition:border-color .15s ease, color .15s ease; color:var(--muted); }
+  .soc a:hover{ border-color:var(--amber); color:var(--amber); }
+  .foot-col h5{ font-family:var(--font-mono); font-size:11px; color:var(--muted-2); margin-bottom:16px; letter-spacing:.04em; text-transform:uppercase; }
+  .foot-col li{ margin-bottom:11px; font-size:13px; color:var(--muted); }
+  .foot-col li a:hover{ color:var(--amber); }
+  .foot-bottom{
+    border-top:1px solid var(--line); padding-top:24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:var(--font-mono); font-size:10.5px; color:var(--muted-2);
+  }
+
+  .hidden{ display:none !important; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-mark">{}</span>
+        <span class="brand-name">دفتر الأكواد</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#hero" class="active">الرئيسية</a>
+        <a href="#paths">المسارات</a>
+        <a href="#tutorials">الدروس</a>
+        <a href="#blog">المدونة</a>
+        <a href="#team">الفريق</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#" class="nav-login">تسجيل الدخول</a>
+        <a href="#tutorials" class="nav-cta">ابدأ مجانًا</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">منصة تعليمية عربية</p>
+          <h1>تعلّم البرمجة <span class="hl">بالعربي</span>، بمنهج واضح ومحتوى موثوق</h1>
+          <p class="lead">
+            مسارات تعلّم متكاملة، دروس مبنية على أساسيات صحيحة، ومقالات من تجربة حقيقية.
+            مرجعك سواء بتاخد أول خطوة في البرمجة أو بتراجع أساسياتك قبل مقابلة شغل.
+          </p>
+          <div class="cta-row">
+            <a href="#paths" class="btn btn-primary">استكشف مسارات التعلّم ←</a>
+            <a href="#blog" class="btn btn-ghost">تصفّح المدونة</a>
+          </div>
+
+          <div class="trust-strip">
+            <div><b>68</b><span>درس منشور</span></div>
+            <div><b>210</b><span>مقال في المدونة</span></div>
+            <div><b>12</b><span>مسار تعلّم كامل</span></div>
+            <div><b>9,400</b><span>متعلّم مسجّل</span></div>
+          </div>
+        </div>
+
+        <div class="code-window">
+          <div class="cw-head">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <span class="fname">welcome.py</span>
+            <span>Python 3.12</span>
+          </div>
+          <pre><span class="tok-com"># أول سطر بيكتبه أي مبرمج عربي</span>
+<span class="tok-fn">print</span>(<span class="tok-str">"أهلاً بيك في دفتر الأكواد"</span>)
+
+<span class="tok-kw">def</span> <span class="tok-fn">رحلتك</span>(يوم=<span class="tok-num">1</span>):
+    <span class="tok-kw">if</span> يوم == <span class="tok-num">1</span>:
+        <span class="tok-kw">return</span> <span class="tok-str">"ابدأ بدرس واحد بس"</span>
+    <span class="tok-kw">return</span> <span class="tok-str">"استمر... انت أقرب مما تتخيل"</span>
+
+<span class="tok-fn">print</span>(رحلتك())</pre>
+          <div class="cw-out">
+            أهلاً بيك في دفتر الأكواد<br>
+            ابدأ بدرس واحد بس<span class="caret"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LEARNING PATHS ===================== -->
+  <section id="paths" class="alt divider">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">مسارات التعلّم</p>
+          <h2>مسارات متكاملة، مش دروس متفرقة</h2>
+          <p>كل مسار مبني بترتيب منطقي من الصفر لحد ما توصل لمستوى تقدر بيه تشتغل أو تبني مشروعك.</p>
+        </div>
+      </div>
+
+      <div class="paths">
+        <article class="path-card">
+          <div class="path-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#dd9f42" stroke-width="1.6"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
+          <h3>مسار تطوير الويب</h3>
+          <p>من HTML الأول لحد بناء تطبيق ويب كامل بالواجهة والباك اند.</p>
+          <div class="path-steps">
+            <div class="path-step"><span class="n">1</span> HTML و CSS</div>
+            <div class="path-step"><span class="n">2</span> JavaScript وتفاعل الصفحات</div>
+            <div class="path-step"><span class="n">3</span> بناء API وربط قاعدة بيانات</div>
+          </div>
+          <div class="path-meta"><span>37 درس</span><span>مبتدئ ← متقدم</span></div>
+        </article>
+
+        <article class="path-card">
+          <div class="path-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5cb495" stroke-width="1.6"><path d="M4 19V9m6 10V4m6 15v-7"/></svg></div>
+          <h3>مسار علم البيانات</h3>
+          <p>حلّل بيانات حقيقية وابني نماذج بسيطة تفهم بيها الأرقام حواليك.</p>
+          <div class="path-steps">
+            <div class="path-step"><span class="n">1</span> بايثون للتحليل</div>
+            <div class="path-step"><span class="n">2</span> Pandas و تنظيف البيانات</div>
+            <div class="path-step"><span class="n">3</span> مقدمة في التعلم الآلي</div>
+          </div>
+          <div class="path-meta"><span>24 درس</span><span>متوسط ← متقدم</span></div>
+        </article>
+
+        <article class="path-card">
+          <div class="path-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#6b91c1" stroke-width="1.6"><path d="M8 4 3 12l5 8M16 4l5 8-5 8"/></svg></div>
+          <h3>مسار البرمجة العامة</h3>
+          <p>أساس قوي بلغة بايثون: منطق برمجي، هياكل بيانات، وحل المشكلات.</p>
+          <div class="path-steps">
+            <div class="path-step"><span class="n">1</span> أساسيات بايثون</div>
+            <div class="path-step"><span class="n">2</span> هياكل البيانات</div>
+            <div class="path-step"><span class="n">3</span> خوارزميات البحث والترتيب</div>
+          </div>
+          <div class="path-meta"><span>29 درس</span><span>مبتدئ ← متوسط</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TUTORIALS ===================== -->
+  <section id="tutorials">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">دروس منفردة</p>
+          <h2>دروس حسب مستواك</h2>
+          <p>كل درس فيه شرح، أمثلة كود، وتمرين صغير في الآخر عشان تتأكد إنك فاهم.</p>
+        </div>
+        <div class="filters" id="tut-filters">
+          <span class="chip active" data-filter="all">الكل</span>
+          <span class="chip" data-filter="beginner">مبتدئ</span>
+          <span class="chip" data-filter="inter">متوسط</span>
+          <span class="chip" data-filter="adv">متقدم</span>
+        </div>
+      </div>
+
+      <div class="grid" id="tut-grid">
+
+        <article class="card" data-level="beginner">
+          <div class="card-top">
+            <div class="card-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5cb495" stroke-width="1.8"><path d="M8 9l-4 4 4 4M16 9l4 4-4 4"/></svg></div>
+            <span class="lvl lvl-beginner">مبتدئ</span>
+          </div>
+          <h3>أساسيات بايثون في ساعة</h3>
+          <p>المتغيرات، الشروط، الحلقات، وأول برنامج فعلي تكتبه بنفسك من الصفر.</p>
+          <div class="meta"><span>12 درس</span><span>≈ 3 ساعات</span></div>
+        </article>
+
+        <article class="card" data-level="beginner">
+          <div class="card-top">
+            <div class="card-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5cb495" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/></svg></div>
+            <span class="lvl lvl-beginner">مبتدئ</span>
+          </div>
+          <h3>مقدمة إلى HTML و CSS</h3>
+          <p>ابني أول صفحة ويب لك، وافهم إزاي المتصفح بيقرأ الكود ويرسمه.</p>
+          <div class="meta"><span>9 دروس</span><span>≈ 2 ساعة</span></div>
+        </article>
+
+        <article class="card" data-level="inter">
+          <div class="card-top">
+            <div class="card-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dd9f42" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+            <span class="lvl lvl-inter">متوسط</span>
+          </div>
+          <h3>جافاسكريبت للويب التفاعلي</h3>
+          <p>تعامل مع DOM، الأحداث، والـ fetch عشان تبني صفحات فعلاً حية.</p>
+          <div class="meta"><span>16 درس</span><span>≈ 5 ساعات</span></div>
+        </article>
+
+        <article class="card" data-level="inter">
+          <div class="card-top">
+            <div class="card-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#dd9f42" stroke-width="1.8"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 8v8M8 6h4a4 4 0 0 1 4 4"/></svg></div>
+            <span class="lvl lvl-inter">متوسط</span>
+          </div>
+          <h3>هياكل البيانات بلغة بسيطة</h3>
+          <p>Stack و Queue و Linked List... بأمثلة من واقع البرمجة اليومية.</p>
+          <div class="meta"><span>10 دروس</span><span>≈ 4 ساعات</span></div>
+        </article>
+
+        <article class="card" data-level="adv">
+          <div class="card-top">
+            <div class="card-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c67b8d" stroke-width="1.8"><path d="M12 2 3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7z"/></svg></div>
+            <span class="lvl lvl-adv">متقدم</span>
+          </div>
+          <h3>بناء API كامل بـ Node.js</h3>
+          <p>من التصميم لحد النشر: مصادقة، قاعدة بيانات، واختبار الـ endpoints.</p>
+          <div class="meta"><span>14 درس</span><span>≈ 6 ساعات</span></div>
+        </article>
+
+        <article class="card" data-level="adv">
+          <div class="card-top">
+            <div class="card-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c67b8d" stroke-width="1.8"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
+            <span class="lvl lvl-adv">متقدم</span>
+          </div>
+          <h3>مقدمة في خوارزميات البحث والترتيب</h3>
+          <p>Big-O، وأشهر الخوارزميات اللي هتتقابلها في أي مقابلة شغل.</p>
+          <div class="meta"><span>11 درس</span><span>≈ 5 ساعات</span></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BLOG ===================== -->
+  <section id="blog" class="alt divider">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">المدونة</p>
+          <h2>مقالات من رحلة تعلّم وتجربة حقيقية</h2>
+          <p>مش بس شرح تقني، كمان قصص، آراء، وأخطاء اتعلمنا منها في الطريق.</p>
+        </div>
+        <div class="filters" id="blog-filters">
+          <span class="chip active" data-filter="all">الكل</span>
+          <span class="chip" data-filter="career">مسيرة مهنية</span>
+          <span class="chip" data-filter="tools">أدوات</span>
+          <span class="chip" data-filter="opinion">آراء</span>
+        </div>
+      </div>
+
+      <div class="featured-post">
+        <div class="cover">
+          <svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="250" fill="#181b25"/>
+            <path d="M0 190 L100 120 L180 170 L260 90 L400 160 L400 250 L0 250 Z" fill="#1d212c"/>
+            <path d="M0 220 L120 160 L220 200 L320 130 L400 190 L400 250 L0 250 Z" fill="#23273a"/>
+            <circle cx="330" cy="60" r="34" fill="#dd9f42" opacity=".14"/>
+            <circle cx="330" cy="60" r="14" fill="#dd9f42" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="featured-body">
+          <span class="featured-tag">مقال مميز — مسيرة مهنية</span>
+          <h3>إزاي غيّرت مساري المهني وأنا عندي 27 سنة وابتديت برمجة من الصفر</h3>
+          <p>قصة شخصية عن الشك، أول خطوة، وأول وظيفة بعد سنة تعلّم ذاتي — ونصايح كنت أتمنى حد يقولّي إياها بدري.</p>
+          <div class="post-info">
+            <span class="avatar">سم</span>
+            <span>سارة محمود</span><span class="sep">·</span><span>3 يوليو</span><span class="sep">·</span><span>قراءة 6 د</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="log" id="blog-log">
+
+        <div class="log-item" data-tag="tools">
+          <span class="avatar">أح</span>
+          <div class="log-body">
+            <h3>5 إضافات لـ VS Code هتوفر عليك وقت فعلي</h3>
+            <p>مراجعة سريعة لأدوات بستخدمها يوميًا وبتفرق في سرعة الشغل.</p>
+            <div class="post-info"><span>أحمد فتحي</span><span class="sep">·</span><span>28 يونيو</span><span class="sep">·</span><span>قراءة 4 د</span></div>
+          </div>
+          <span class="log-arrow">←</span>
+        </div>
+
+        <div class="log-item" data-tag="opinion">
+          <span class="avatar">مه</span>
+          <div class="log-body">
+            <h3>هل لازم تتعلم لغة برمجة "صعبة" الأول؟</h3>
+            <p>رأيي بعد سنين تدريس... واللي بيحصل فعلاً للمبتدئين اللي بيبدأوا كده.</p>
+            <div class="post-info"><span>مها عادل</span><span class="sep">·</span><span>19 يونيو</span><span class="sep">·</span><span>قراءة 5 د</span></div>
+          </div>
+          <span class="log-arrow">←</span>
+        </div>
+
+        <div class="log-item" data-tag="career">
+          <span class="avatar">كم</span>
+          <div class="log-body">
+            <h3>أسئلة المقابلات التقنية اللي اتكررت معايا في 3 شركات مختلفة</h3>
+            <p>ملاحظات ونصايح عملية لو داخل على مقابلة مطور لأول مرة.</p>
+            <div class="post-info"><span>كريم منصور</span><span class="sep">·</span><span>10 يونيو</span><span class="sep">·</span><span>قراءة 7 د</span></div>
+          </div>
+          <span class="log-arrow">←</span>
+        </div>
+
+        <div class="log-item" data-tag="tools">
+          <span class="avatar">سم</span>
+          <div class="log-body">
+            <h3>Git من غير خوف: الأوامر الأساسية اللي محتاجها بس</h3>
+            <p>دليل مختصر يخليك تتعامل مع Git بثقة من غير ما تحفظ كل حاجة.</p>
+            <div class="post-info"><span>سارة محمود</span><span class="sep">·</span><span>2 يونيو</span><span class="sep">·</span><span>قراءة 5 د</span></div>
+          </div>
+          <span class="log-arrow">←</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEAM ===================== -->
+  <section id="team">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">فريق الدفتر</p>
+          <h2>بيكتب لك مبرمجين بيشتغلوا فعليًا في المجال</h2>
+          <p>مش أكاديميين بس — ناس عدّت بنفس الطريق وبتوثّق اللي اتعلمته بأسلوب واضح.</p>
+        </div>
+      </div>
+      <div class="team">
+        <article class="team-card">
+          <div class="team-avatar" style="color:#dd9f42; border-color:#dd9f42">سم</div>
+          <h4>سارة محمود</h4>
+          <span>مطوّرة ويب — 6 سنوات خبرة</span>
+          <p>بتكتب عن مسيرتها المهنية وتحديات الانتقال للبرمجة من تخصص مختلف.</p>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar" style="color:#5cb495; border-color:#5cb495">أح</div>
+          <h4>أحمد فتحي</h4>
+          <span>مهندس باك اند — 8 سنوات خبرة</span>
+          <p>مسؤول عن دروس بايثون وهياكل البيانات، وشغوف بتبسيط المفاهيم الصعبة.</p>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar" style="color:#6b91c1; border-color:#6b91c1">مه</div>
+          <h4>مها عادل</h4>
+          <span>مدرّبة تقنية — 5 سنوات خبرة</span>
+          <p>بتكتب المقالات الرأي وبتراجع محتوى الدروس قبل النشر.</p>
+        </article>
+        <article class="team-card">
+          <div class="team-avatar" style="color:#c67b8d; border-color:#c67b8d">كم</div>
+          <h4>كريم منصور</h4>
+          <span>مطوّر جافاسكريبت — 4 سنوات خبرة</span>
+          <p>بيركّز على دروس الويب التفاعلي ومقالات التحضير للمقابلات.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TESTIMONIALS ===================== -->
+  <section id="testimonials" class="alt divider">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">آراء المتعلّمين</p>
+          <h2>كلام حقيقي من ناس استخدموا الدفتر</h2>
+        </div>
+      </div>
+      <div class="testimonials">
+        <article class="t-card">
+          <p class="t-quote">كنت خايف أبدأ برمجة وأنا مش من خلفية تقنية، بس ترتيب الدروس خلاني أفهم كل خطوة قبل ما أروح للي بعدها.</p>
+          <div class="t-person"><span class="avatar">ير</span><div><b>يوسف رضا</b><span>مسار تطوير الويب</span></div></div>
+        </article>
+        <article class="t-card">
+          <p class="t-quote">المدونة فرّقت معايا أكتر من الدروس نفسها، خصوصًا مقالات المقابلات الشخصية. حسّيت إني مش لوحدي في الرحلة.</p>
+          <div class="t-person"><span class="avatar">نع</span><div><b>نور العزب</b><span>مسار البرمجة العامة</span></div></div>
+        </article>
+        <article class="t-card">
+          <p class="t-quote">أول مصدر عربي لقيت فيه شرح لهياكل البيانات من غير ما أحس إنه مترجم حرفيًا من الإنجليزي.</p>
+          <div class="t-person"><span class="avatar">عس</span><div><b>عمر سالم</b><span>مسار علم البيانات</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SUBSCRIBE ===================== -->
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="commit-box">
+        <div>
+          <p class="eyebrow" style="margin-bottom:10px">النشرة البريدية</p>
+          <h3>درس ومقال جديد كل أسبوع في بريدك</h3>
+          <p>من غير إزعاج ومن غير سبام — تقدر تلغي الاشتراك في أي وقت.</p>
+        </div>
+        <div>
+          <div class="commit-form">
+            <input type="email" placeholder="بريدك الإلكتروني">
+            <button class="btn btn-primary" type="button">اشترك الآن</button>
+          </div>
+          <p class="commit-note">مجاني تمامًا، لأي متعلّم مسجّل في الموقع</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <div class="brand"><span class="brand-mark">{}</span><span class="brand-name">دفتر الأكواد</span></div>
+          <p>مصدر عربي لتعلّم البرمجة بمنهج واضح وتجربة حقيقية، من مبرمجين بيكتبوا زي ما بيشرحوا لصحابهم.</p>
+          <div class="soc">
+            <a href="#" aria-label="تويتر"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M23 4.9c-.8.4-1.7.6-2.6.8 1-.6 1.7-1.5 2-2.6-.9.5-1.9.9-3 1.1A4.6 4.6 0 0 0 12 8.5c0 .4 0 .7.1 1A13 13 0 0 1 2.7 4.1a4.6 4.6 0 0 0 1.4 6.1c-.7 0-1.4-.2-2-.6v.1c0 2.2 1.6 4 3.6 4.5-.6.1-1.3.2-2 .1.6 1.9 2.3 3.2 4.3 3.3A9.3 9.3 0 0 1 1 20.4a13 13 0 0 0 7.1 2.1c8.5 0 13.1-7.2 13.1-13.4v-.6c.9-.6 1.7-1.5 2.3-2.5z"/></svg></a>
+            <a href="#" aria-label="يوتيوب"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.4s-.2-1.6-.9-2.3c-.9-.9-1.9-1-2.3-1C15.9 5 12 5 12 5h0s-3.9 0-6.8.1c-.4 0-1.4.1-2.3 1-.7.7-.9 2.3-.9 2.3S1.8 10.2 1.8 12v1.6c0 1.8.2 3.6.2 3.6s.2 1.6.9 2.3c.9.9 2 .9 2.5 1 1.8.2 7.6.2 7.6.2s3.9 0 6.8-.2c.4 0 1.4-.1 2.3-1 .7-.7.9-2.3.9-2.3s.2-1.8.2-3.6V12c0-1.8-.2-3.6-.2-3.6zM9.9 15.5V8.9l6.1 3.3z"/></svg></a>
+            <a href="#" aria-label="جيت هاب"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1-1.5-1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.6-.1-.3-.5-1.4.1-2.8 0 0 .8-.3 2.7 1a9 9 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.5.1 2.8.6.6 1 1.5 1 2.6 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg></a>
+          </div>
+        </div>
+        <div class="foot-col">
+          <h5>المحتوى</h5>
+          <ul><li><a href="#paths">المسارات</a></li><li><a href="#tutorials">الدروس</a></li><li><a href="#blog">المدونة</a></li></ul>
+        </div>
+        <div class="foot-col">
+          <h5>عن الموقع</h5>
+          <ul><li><a href="#team">فريق العمل</a></li><li><a href="#">تواصل معنا</a></li><li><a href="#">اكتب معنا</a></li></ul>
+        </div>
+        <div class="foot-col">
+          <h5>قانوني</h5>
+          <ul><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">شروط الاستخدام</a></li></ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 دفتر الأكواد. جميع الحقوق محفوظة.</span>
+        <span>صُنع في العالم العربي</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 8), { passive:true });
+
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const navSections = [...navLinks].map(t => document.querySelector(t.getAttribute('href')));
+  const setActive = () => {
+    let idx = 0;
+    const y = window.scrollY + 140;
+    navSections.forEach((sec, i) => { if (sec && sec.offsetTop <= y) idx = i; });
+    navLinks.forEach((t, i) => t.classList.toggle('active', i === idx));
+  };
+  window.addEventListener('scroll', setActive, { passive: true });
+  setActive();
+
+  const tutFilters = document.getElementById('tut-filters');
+  const tutCards = document.querySelectorAll('#tut-grid .card');
+  tutFilters.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    tutFilters.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.dataset.filter;
+    tutCards.forEach(card => card.classList.toggle('hidden', f !== 'all' && card.dataset.level !== f));
+  });
+
+  const blogFilters = document.getElementById('blog-filters');
+  const blogItems = document.querySelectorAll('#blog-log .log-item');
+  blogFilters.addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    blogFilters.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.dataset.filter;
+    blogItems.forEach(item => item.classList.toggle('hidden', f !== 'all' && item.dataset.tag !== f));
+  });
+
+  const subBtn = document.querySelector('.commit-form .btn-primary');
+  const subInput = document.querySelector('.commit-form input');
+  subBtn.addEventListener('click', () => {
+    if (!subInput.value.includes('@')) {
+      subInput.style.borderColor = 'var(--rose)';
+      subInput.placeholder = 'اكتب بريد إلكتروني صحيح';
+      return;
+    }
+    subBtn.textContent = 'تم ✓';
+    subInput.value = '';
+    subInput.placeholder = 'تم تسجيلك بنجاح!';
+    setTimeout(() => { subBtn.textContent = 'اشترك الآن'; subInput.placeholder = 'بريدك الإلكتروني'; }, 2500);
+  });
+</script>
+</body>
+</html>
